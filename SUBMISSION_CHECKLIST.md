@@ -1,0 +1,66 @@
+# Final submission checklist
+
+The product and review work are implemented and verified. The current package is a committed snapshot, not a declaration that the candidate-owned requirements are finished.
+
+## Remaining candidate steps, in order
+
+1. **Complete `written-answers.md` independently.** Section 6 remains untouched. Write all three answers yourself without AI drafting, translation, editing or polishing. This checklist provides no answer content.
+2. **Finalize the completeness declaration in `ai/completeness.md`.** Confirm Section 6 was completed without AI only when that is true. Disclose any additional AI tools, sessions, autocomplete or export limitations outside this chat. Add the required original evidence and one index row per additional session. Do not remove unsuccessful runs or fabricate decisions.
+3. **Refresh this chat's native evidence after the chat ends.** Run the command below, then inspect any newly included material for credentials or private third-party information. If redaction is needed, use narrow `[REDACTED: reason]` replacements without changing substance. The current snapshot's exact boundary is in `ai/capture.json`.
+4. **Commit the final candidate work and evidence.** Preserve existing history; do not squash it away. Review `git status`, ensure the intended files are committed, and obtain the final SHA using `git rev-parse HEAD`.
+5. **Rebuild the package from that clean final commit.** Run `python scripts/package_submission.py`. It creates a new SHA-specific package and verifies the ZIP, hashes, required files and independent Git-bundle restoration. Use the new package, not an older snapshot containing the empty Section 6 file.
+6. **Publish the repository and verify reviewer access.** The assessment asks for a repository URL with full Git history and the final commit SHA. Push the submission branch to your chosen repository and confirm the reviewer can open that exact commit. This workspace has not published or sent anything on your behalf. The ZIP/bundle supplements the required repository URL.
+7. **Send the submission to `michael.wang@teohcapital.com`.** Include the repository URL, full final commit SHA, startup command, and any honest remaining limitations. Attach/link the verified ZIP only if useful. Retain the original logs and package checks.
+
+## Post-chat evidence refresh
+
+From the repository root in PowerShell:
+
+```powershell
+python scripts/export_evidence.py --final --source 'C:\Users\kyoto\.codex\sessions\2026\12\06\rollout-2026-12-06T15-07-28-01a24cf7-f6e1-7471-beff-51f5072383a9.jsonl'
+```
+
+Use `--final` only after you have finished this AI chat. If you continue chatting later, refresh again after that work ends. The command exports this session and regenerates its index; if you have additional sessions, preserve their rows and original exports when finalizing the index.
+
+After independently completing Section 6, updating the declaration, and refreshing/reviewing evidence:
+
+```powershell
+git add written-answers.md ai README.md SUBMISSION_CHECKLIST.md
+git commit -m "Complete candidate answers and final AI evidence"
+git status --short
+python scripts/package_submission.py
+git rev-parse HEAD
+```
+
+Only run the commit command after confirming what you intend to submit. The packaging script requires a clean working tree. Generated packages are ignored by Git to avoid embedding archives inside later archives.
+
+## What the package includes
+
+- `source/`: committed application, pinned dependencies/lockfile, startup and large-data scripts, verification scripts/results, README, original AI evidence, session index, decision log, completeness declaration, instruction files, and the candidate-owned answers file exactly as committed.
+- `repository.bundle`: complete reachable history of the submission branch, independently verified by cloning and running `git fsck`.
+- `manifest.json`: exact commit/branch, history count, evidence boundary, byte counts and SHA-256 hashes.
+- `START-HERE.txt`: startup, history restoration and readiness instructions.
+
+The output directory also contains `SHA256SUMS.txt` and `package-checks.json`. Local databases, installed dependencies, build caches and temporary files are excluded. Demo data is initialized by the startup script.
+
+## Verification already completed
+
+- A1-A7 plus rollback/restart/validation: 10 passing checks.
+- Final-review edge cases: 7 passing checks.
+- Browser workflows: 8 passing checks.
+- Clean startup, persistence after restart, and fresh browser fixture: 3 passing checks.
+- 100,000-row export completed below the 60-second requirement, with stable repeated exports and overlapping list requests.
+
+See `verification/final-review.md` and the machine-readable reports for exact evidence and limits. No additional full app test run is required solely because you add your independent written answers or refresh logs. If you change application code, rerun the relevant checks before packaging.
+
+## Final checks before sending
+
+- [ ] All three Section 6 answers are present and independently written.
+- [ ] The completeness declaration is accurate and includes every AI session/tool actually used.
+- [ ] The final evidence includes the last AI reply and any later interactions; necessary narrow redactions are complete.
+- [ ] The README's limitations and unfinished-work statements are accurate at submission time.
+- [ ] The actual timeline is retained honestly. The assessment's one-hour limit includes planning, documentation and packaging; do not fabricate timestamps or claim compliance without checking the recorded timeline.
+- [ ] The final commit contains intended changes and the working tree is clean.
+- [ ] The package matches that final SHA, and `package-checks.json` reports PASS.
+- [ ] The repository URL and full SHA are correct, and reviewer access works.
+- [ ] The submission email has been sent by you or under a separate explicit instruction.

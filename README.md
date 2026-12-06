@@ -167,6 +167,8 @@ CSV columns: `learner_name,course_title,serial_number,issue_date`. `issue_date` 
 
 ## AI evidence and remaining submission work
 
+See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the ordered finalization steps and post-chat commands. `python scripts/package_submission.py` packages a clean committed tree, full Git history in a bundle, and verification manifests under `output/submission/<commit>/`. It never edits Section 6. The package is a snapshot until the candidate-owned checklist is complete.
+
 See `ai/completeness.md` and `ai/decision-log.md`. Original session JSONL includes the planning chat, implementation, failed commands, corrections and verification. It is not replaced by screenshots or a curated summary. All timestamps in the evidence index are UTC.
 
 The session is still live while its snapshot is written. `ai/capture.json` records the exact final captured record. After this chat ends, rerun the export script with the original JSONL path described in `ai/completeness.md`, then commit the refreshed snapshot/index. This captures the final reply and final housekeeping without pretending they were present in an earlier snapshot.

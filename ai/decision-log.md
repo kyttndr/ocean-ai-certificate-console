@@ -47,3 +47,9 @@ The user requested an additional final review in the same session. Added determi
 - Also corrected fresh-checkout test harnesses to create their ignored temporary directory; an isolated startup check now proves this path.
 - Evidence: [final review and requirement matrix](../verification/final-review.md), [original backend failures](../verification/review-before-fixes.json), [original browser failure](../verification/review-ui-before-fixes.json), [passing review checks](../verification/review-results.json), [passing browser results](../verification/ui-results.json).
 - Additional checks confirmed mixed per-learner rollback, whole-operation rollback/retry, revoked/empty behavior and exact DST transition boundaries without requiring application changes.
+
+## 6. Submission packaging: include portable history and disclose readiness
+
+The user requested a submission package while reserving Section 6. A source-only ZIP would omit the assessment's required Git history, so the package includes both the exact committed source tree and a self-contained Git bundle. The packaging script requires a clean tree, checks required files, verifies every manifest hash, clones the bundle into an isolated directory, verifies its commit/history count and runs `git fsck`.
+
+The package records the source SHA, AI snapshot boundary and Section 6 hash. It is explicitly a snapshot pending candidate finalization; it does not claim that the blank answers or live-session evidence are complete. Generated archives are excluded from Git to prevent recursive packaging. `SUBMISSION_CHECKLIST.md` explains the final export, candidate confirmations, regeneration and required repository URL/final SHA submission.

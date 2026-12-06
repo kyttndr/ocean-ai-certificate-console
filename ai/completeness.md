@@ -6,6 +6,7 @@
 - Codex shell/patch tools: PowerShell, Python, npm, Git, Flask/Waitress, Playwright/Chromium, Poppler and local image inspection. Original tool calls, edits, outputs and failures are in the same chronological session export.
 - Codex web tool: official SQLite, Flask and Python timezone documentation during planning. URLs and responses are in the session export.
 - Codex app tools: runtime dependency discovery and running-summary updates, recorded in the same export.
+- Submission packaging: Python's ZIP/hash libraries and Git archive/bundle/clone verification. Generated packages contain committed source and full branch history; package manifests disclose the live evidence boundary and unfinished candidate work.
 - The PDF skill used during initial assessment reading is preserved verbatim in `ai/instructions/pdf-SKILL.md`. Repository instructions are `AGENTS.md`. Other instruction context recorded by Codex remains in its native export.
 
 No additional interactive AI session, sub-agent, inline autocomplete or other human assistance was used by this implementation agent. This describes the visible work in this chat; the candidate must disclose any other tools or sessions they used independently.
