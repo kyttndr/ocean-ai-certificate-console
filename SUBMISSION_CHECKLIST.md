@@ -1,6 +1,6 @@
 # Final submission checklist
 
-The product and review work are implemented and verified. The current package is a committed snapshot, not a declaration that the candidate-owned requirements are finished.
+The product and review work are implemented and verified, and the submission email has been sent. The submitted snapshot is `cd89a6f341e67e74fe7f544e0903df2d96a0fa78`; subsequent documentation/evidence commits do not change the SHA in that email. Post-chat evidence finalization remains a separate housekeeping step.
 
 ## Finalization status and remaining steps
 
@@ -9,8 +9,8 @@ The product and review work are implemented and verified. The current package is
 3. **Refresh this chat's native evidence after the chat ends.** Run the command below, then inspect any newly included material for credentials or private third-party information. If redaction is needed, use narrow `[REDACTED: reason]` replacements without changing substance. The current snapshot's exact boundary is in `ai/capture.json`.
 4. **Commit the final candidate work and evidence.** Preserve existing history; do not squash it away. Review `git status`, ensure the intended files are committed, and obtain the final SHA using `git rev-parse HEAD`.
 5. **Rebuild the package from that clean final commit.** Run `python scripts/package_submission.py`. It creates a new SHA-specific package and verifies the ZIP, hashes, required files and independent Git-bundle restoration. Use the new package, not an older snapshot containing the empty Section 6 file.
-6. **Publish the repository and verify reviewer access.** The assessment asks for a repository URL with full Git history and the final commit SHA. Push the submission branch to your chosen repository and confirm the reviewer can open that exact commit. The public repository is https://github.com/kyttndr/ocean-ai-certificate-console. The full Git history has been pushed. The candidate explicitly approved public visibility, and anonymous access has been verified. No email has been sent. The ZIP/bundle supplements the required repository URL.
-7. **Send the submission to `michael.wang@teohcapital.com`.** Include the repository URL, full final commit SHA, startup command, and any honest remaining limitations. Attach/link the verified ZIP only if useful. Retain the original logs and package checks.
+6. **Publish the repository and verify reviewer access.** The assessment asks for a repository URL with full Git history and the final commit SHA. Push the submission branch to your chosen repository and confirm the reviewer can open that exact commit. The public repository is https://github.com/kyttndr/ocean-ai-certificate-console. The full Git history has been pushed. The candidate explicitly approved public visibility, and anonymous access has been verified. The ZIP/bundle supplements the required repository URL.
+7. **Submission email sent to `michael.wang@teohcapital.com`.** Sent under the candidate's explicit instruction on December 6, 2026 at 16:05:33 America/Toronto. Subject: `Ocean AI Labs Technical Assessment Submission — Kyle Sun`. Gmail message `1a24d2d24bf100b5` was verified with the `SENT` label. It includes the public repository URL, branch, submitted SHA `cd89a6f341e67e74fe7f544e0903df2d96a0fa78`, and `python scripts/start.py`. This follow-up records the completed send; no second email is being sent.
 
 ## Post-chat evidence refresh
 
@@ -53,7 +53,7 @@ The output directory also contains `SHA256SUMS.txt` and `package-checks.json`. L
 
 See `verification/final-review.md` and the machine-readable reports for exact evidence and limits. No additional full app test run is required solely because you add your independent written answers or refresh logs. If you change application code, rerun the relevant checks before packaging.
 
-## Final checks before sending
+## Submission and follow-up checks
 
 - [x] Candidate-supplied Section 6 file is present and matches the original attachment byte-for-byte; independent authorship is reported by the candidate.
 - [x] The candidate confirmed no other AI tools or sessions were used; the declaration records that confirmation.
@@ -64,4 +64,4 @@ See `verification/final-review.md` and the machine-readable reports for exact ev
 - [ ] The package matches that final SHA, and `package-checks.json` reports PASS.
 - [x] Repository published with full Git history; remote commit IDs verified against local history.
 - [x] Public access explicitly approved and verified without authentication; the reviewer needs no invitation.
-- [ ] The submission email has been sent by you or under a separate explicit instruction.
+- [x] The submission email was sent under the candidate's explicit instruction; Gmail confirms the `SENT` label (details above).

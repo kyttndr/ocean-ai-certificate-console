@@ -45,12 +45,16 @@ The candidate stated that they completed all three Section 6 answers independent
 
 The assessment's one-hour limit includes planning, documentation and packaging. The session records planning beginning at 2026-12-06 20:07 UTC and implementation following the user's subsequent request. Those records are retained; no separate clock reset or fabricated completion-time claim is made.
 
-The candidate explicitly authorized creation of the private GitHub repository https://github.com/kyttndr/ocean-ai-certificate-console and pushing the complete Git history. No submission email has been sent.
+The candidate explicitly authorized creation of the private GitHub repository https://github.com/kyttndr/ocean-ai-certificate-console and pushing the complete Git history.
 
 ## GitHub publication verification
 
-The repository was created as private under `kyttndr/ocean-ai-certificate-console`, and the complete branch history was pushed without rewriting commits. The GitHub connector confirmed private visibility and the default branch `codex/certificate-console`. The initial publication check compared all 13 remote commit IDs with local history and found an exact match. Later evidence-only commits are pushed as ordinary fast-forwards. Reviewer access and the submission email remain pending.
+The repository was created as private under `kyttndr/ocean-ai-certificate-console`, and the complete branch history was pushed without rewriting commits. The GitHub connector confirmed private visibility and the default branch `codex/certificate-console`. The initial publication check compared all 13 remote commit IDs with local history and found an exact match. Later evidence-only commits are pushed as ordinary fast-forwards. Reviewer access and email were pending at that initial publication stage; both were subsequently completed as recorded below.
 
 ## Explicit public-visibility approval
 
-After initially requesting a private repository, the candidate explicitly approved making the entire repository public, including the full Git history, original AI conversations/tool logs, Section 6 answers, recorded email addresses and local paths. This approval followed an automatic review rejection that explained the exposure. The repository visibility was then changed to public and anonymous GitHub API access returned HTTP 200 with `private: false`. No invitation is required for read access. The submission email remains an unsent Gmail draft.
+After initially requesting a private repository, the candidate explicitly approved making the entire repository public, including the full Git history, original AI conversations/tool logs, Section 6 answers, recorded email addresses and local paths. This approval followed an automatic review rejection that explained the exposure. The repository visibility was then changed to public and anonymous GitHub API access returned HTTP 200 with `private: false`. No invitation is required for read access.
+
+## Submission email and documentation follow-up
+
+After reviewing the full draft, the candidate explicitly instructed Codex to send it to `michael.wang@teohcapital.com`. Gmail returned message `1a24d2d24bf100b5` with the `SENT` label; a subsequent metadata read confirmed the recipient, subject `Ocean AI Labs Technical Assessment Submission — Kyle Sun`, and send time December 6, 2026 at 16:05:33 America/Toronto (21:05:33 UTC). The email identifies the public repository and submitted commit `cd89a6f341e67e74fe7f544e0903df2d96a0fa78`. Later commits refresh documentation and original AI evidence; they do not rewrite the submitted snapshot or resend the email. Section 6 remains unchanged. The live-snapshot boundary above still applies.

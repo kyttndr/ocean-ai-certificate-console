@@ -50,7 +50,7 @@ Reproduction checkpoint: `4fb24c8`. Fix and regression-evidence checkpoint: `37e
 
 The application intentionally retains the documented assessment scope: public demo tokens, fixed tenant timezones, one SQLite writer, synchronous bulk issuance, ASCII case-insensitive search and browser Blob downloads. No production-authentication/deployment claim is made, and no broader capacity claim is inferred from A6.
 
-At the time of this code review, the candidate's Section 6 answers were pending. They have since been supplied and saved verbatim (see the update below). External submission still needs a final post-chat evidence refresh and repository URL/final SHA delivery. Neither an external repository publication nor submission email was requested or performed. The native session timestamps retain the actual assessment/review timeline.
+At the time of this code review, the candidate's Section 6 answers were pending. They have since been supplied and saved verbatim (see the update below). At that review stage, external publication and email had not been requested or performed. Subsequently, the repository was published with explicit approval and the submission email was sent with snapshot SHA `cd89a6f341e67e74fe7f544e0903df2d96a0fa78` (see `../SUBMISSION_CHECKLIST.md`). A final post-chat evidence refresh remains separate housekeeping. The native session timestamps retain the actual assessment/review timeline.
 
 The live AI snapshot cannot contain the future final reply. [Completeness instructions](../ai/completeness.md) provide the exact final-refresh command; the capture metadata identifies what is currently included.
 
