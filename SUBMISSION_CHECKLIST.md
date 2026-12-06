@@ -2,9 +2,9 @@
 
 The product and review work are implemented and verified. The current package is a committed snapshot, not a declaration that the candidate-owned requirements are finished.
 
-## Remaining candidate steps, in order
+## Finalization status and remaining steps
 
-1. **Complete `written-answers.md` independently.** Section 6 remains untouched. Write all three answers yourself without AI drafting, translation, editing or polishing. This checklist provides no answer content.
+1. **Section 6 received and saved.** The candidate reports independently completing all three answers. Their supplied file is committed verbatim as `written-answers.md` in `b46f1d6`; its content has not been reviewed or edited by AI.
 2. **Finalize the completeness declaration in `ai/completeness.md`.** Confirm Section 6 was completed without AI only when that is true. Disclose any additional AI tools, sessions, autocomplete or export limitations outside this chat. Add the required original evidence and one index row per additional session. Do not remove unsuccessful runs or fabricate decisions.
 3. **Refresh this chat's native evidence after the chat ends.** Run the command below, then inspect any newly included material for credentials or private third-party information. If redaction is needed, use narrow `[REDACTED: reason]` replacements without changing substance. The current snapshot's exact boundary is in `ai/capture.json`.
 4. **Commit the final candidate work and evidence.** Preserve existing history; do not squash it away. Review `git status`, ensure the intended files are committed, and obtain the final SHA using `git rev-parse HEAD`.
@@ -55,10 +55,10 @@ See `verification/final-review.md` and the machine-readable reports for exact ev
 
 ## Final checks before sending
 
-- [ ] All three Section 6 answers are present and independently written.
+- [x] Candidate-supplied Section 6 file is present and matches the original attachment byte-for-byte; independent authorship is reported by the candidate.
 - [ ] The completeness declaration is accurate and includes every AI session/tool actually used.
 - [ ] The final evidence includes the last AI reply and any later interactions; necessary narrow redactions are complete.
-- [ ] The README's limitations and unfinished-work statements are accurate at submission time.
+- [x] README and completeness statements now reflect the supplied answers; recheck if further changes are made.
 - [ ] The actual timeline is retained honestly. The assessment's one-hour limit includes planning, documentation and packaging; do not fabricate timestamps or claim compliance without checking the recorded timeline.
 - [ ] The final commit contains intended changes and the working tree is clean.
 - [ ] The package matches that final SHA, and `package-checks.json` reports PASS.

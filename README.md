@@ -163,7 +163,7 @@ CSV columns: `learner_name,course_title,serial_number,issue_date`. `issue_date` 
 - `verification/`: machine-readable results and visual evidence.
 - `ai/`: original session evidence, index, decisions, capture boundary and completeness declaration.
 - `AGENTS.md`: repository AI instructions.
-- `written-answers.md`: intentionally empty, reserved for the candidate's independent Section 6 work.
+- `written-answers.md`: candidate-supplied independent Section 6 answers, copied verbatim without AI content review or editing.
 
 ## AI evidence and remaining submission work
 
@@ -173,10 +173,10 @@ See `ai/completeness.md` and `ai/decision-log.md`. Original session JSONL includ
 
 The session is still live while its snapshot is written. `ai/capture.json` records the exact final captured record. After this chat ends, rerun the export script with the original JSONL path described in `ai/completeness.md`, then commit the refreshed snapshot/index. This captures the final reply and final housekeeping without pretending they were present in an earlier snapshot.
 
-Remaining candidate work: complete Section 6 independently, confirm the no-AI declaration truthfully, refresh final evidence, and provide a repository URL/final commit SHA for submission. No repository has been published and no submission email has been sent.
+The candidate has supplied Section 6 and stated that it was completed independently. Remaining candidate work: confirm/disclose any additional AI sessions or tools, review necessary redactions, refresh final evidence after the chat ends, and provide a repository URL/final commit SHA for submission. No repository has been published and no submission email has been sent.
 
 ## Known limitations / unfinished work
 
-No known failing A1-A7 case in the committed verification suite. The operational limitations above (demo tokens, one SQLite writer, synchronous bulk requests, fixed tenant timezone, ASCII case folding, browser Blob export) are explicit scope choices. Large-course bulk issuance, production deployment and broader load testing were not attempted. Automated checks cannot prove behavior on all machines or every failure mode. Section 6 and external submission remain intentionally unfinished.
+No known failing A1-A7 case in the committed verification suite. The operational limitations above (demo tokens, one SQLite writer, synchronous bulk requests, fixed tenant timezone, ASCII case folding, browser Blob export) are explicit scope choices. Large-course bulk issuance, production deployment and broader load testing were not attempted. Automated checks cannot prove behavior on all machines or every failure mode. External submission remains unfinished; Section 6 is present as supplied by the candidate.
 
 The assessment allocates one hour including planning, documentation and packaging. The original session records the actual start and all subsequent activity; no time-limit compliance claim is fabricated.

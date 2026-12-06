@@ -41,7 +41,7 @@ This captures the final reply and housekeeping, fills the ending timestamp from 
 
 ## Section 6 and assessment timing
 
-`written-answers.md` is intentionally empty. No Section 6 answers were drafted, outlined, translated or polished in this implementation. The candidate must complete it independently and then confirm their own no-AI compliance; that declaration cannot truthfully be made in advance.
+The candidate stated that they completed all three Section 6 answers independently and supplied their answer file. At their explicit request, the agent copied that file into `written-answers.md` byte-for-byte in commit `b46f1d6`. No answer content was reviewed, drafted, outlined, translated or polished by the agent. Independence is the candidate's declaration, not an independently verified claim. The candidate still needs to disclose any other AI tools or sessions used elsewhere in the assessment.
 
 The assessment's one-hour limit includes planning, documentation and packaging. The session records planning beginning at 2026-12-06 20:07 UTC and implementation following the user's subsequent request. Those records are retained; no separate clock reset or fabricated completion-time claim is made.
 

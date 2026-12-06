@@ -35,7 +35,7 @@ Reproduction checkpoint: `4fb24c8`. Fix and regression-evidence checkpoint: `37e
 | Failure atomicity | Test-only failure after a certificate insert rolls back that learner; an infrastructure failure after earlier successful work rolls back the entire operation including stored key. Same-key retry can then succeed. |
 | Empty/revoked cases | Empty courses return durable zero-count outcomes; empty exports contain the CSV header; revoked certificates are skipped rather than silently reissued. |
 | Git and AI evidence | Chronological checkpoints, native session snapshots, index, original instruction files, actual corrections and verification links. Live-snapshot boundary remains explicitly disclosed. |
-| Section 6 | Untouched. File SHA-256 remains `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855` (empty file). Candidate work remains pending. |
+| Section 6 at the time of code review | Untouched. File SHA-256 was `E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855` (empty file). Candidate work remains pending. |
 
 ## Verification results
 
@@ -50,6 +50,10 @@ Reproduction checkpoint: `4fb24c8`. Fix and regression-evidence checkpoint: `37e
 
 The application intentionally retains the documented assessment scope: public demo tokens, fixed tenant timezones, one SQLite writer, synchronous bulk issuance, ASCII case-insensitive search and browser Blob downloads. No production-authentication/deployment claim is made, and no broader capacity claim is inferred from A6.
 
-External submission remains pending: the candidate's independent Section 6 answers, a final post-chat evidence refresh and repository URL/final SHA delivery. Neither an external repository publication nor submission email was requested or performed. The native session timestamps retain the actual assessment/review timeline.
+At the time of this code review, the candidate's Section 6 answers were pending. They have since been supplied and saved verbatim (see the update below). External submission still needs a final post-chat evidence refresh and repository URL/final SHA delivery. Neither an external repository publication nor submission email was requested or performed. The native session timestamps retain the actual assessment/review timeline.
 
 The live AI snapshot cannot contain the future final reply. [Completeness instructions](../ai/completeness.md) provide the exact final-refresh command; the capture metadata identifies what is currently included.
+
+## Subsequent candidate-answer update
+
+The candidate supplied their independently completed answers after the code review. Commit `b46f1d6` stores the supplied file verbatim. Its SHA-256 is `3a5288f953a315e2bbf57c229ae7adefd0b809031eb66d158a7668370d3cbd51` (7,273 bytes), matching the original attachment. This is a file-integrity check, not AI review of the answer content. The earlier empty-file hash above records the historical review state.
