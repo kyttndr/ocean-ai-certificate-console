@@ -88,9 +88,17 @@ npm --prefix frontend exec -- playwright install chromium
 npm --prefix frontend run test:ui
 ```
 
-The browser suite launches its own database/server on port 8011 and uses a browser timezone of America/Los_Angeles. It checks search, sort, pagination, empty/loading/error states, server-error retry, actor switching with a delayed old response, double-click prevention, lost-response retry with the same key, revocation confirmation/cancel/audit, CSV across pages, and mobile overflow. It writes `verification/ui-results.json` and desktop/mobile screenshots. Tests run in a fixed order against one isolated fixture; the bulk/revoke tests intentionally change that fixture.
+The browser suite launches its own database/server on port 8011 and uses a browser timezone of America/Los_Angeles. It checks search, sort, pagination, empty/loading/error states, server-error retry, actor switching with a delayed old response, double-click prevention, lost-response retry with the same key, revocation confirmation/cancel/audit, successful revocation when later detail reads fail, CSV across pages, and mobile overflow. It writes `verification/ui-results.json` and desktop/mobile screenshots. Tests run in a fixed order against one isolated fixture; the bulk/revoke tests intentionally change that fixture.
 
-The first browser run found a mobile overflow defect and ambiguous test selectors. `verification/ui-first-run.json` preserves that failed run. The corrected run passes all seven tests. `verification/mobile-before-fix.png` and `verification/mobile.png` show the before/after layout.
+The first browser run found a mobile overflow defect and ambiguous test selectors. `verification/ui-first-run.json` preserves that failed run. The final review added a revocation regression test; all eight browser tests now pass. `verification/mobile-before-fix.png` and `verification/mobile.png` show the before/after layout.
+
+### Final-review edge cases
+
+```sh
+python scripts/review_checks.py
+```
+
+Seven additional isolated checks cover oversized route IDs, changed JSON payload types under an existing key, certificate/audit consistency during a concurrent revocation, mixed learner failures, whole-operation rollback, revoked certificates/empty courses/empty exports, and exact Sydney DST fold/gap boundaries. Results are in `verification/review-results.json`; the deliberately failing pre-fix run is retained in `verification/review-before-fixes.json`. See [the final review](verification/final-review.md) for findings and requirement coverage.
 
 ### Clean-start verification
 
@@ -98,11 +106,11 @@ The first browser run found a mobile overflow defect and ambiguous test selector
 python scripts/verify_startup.py
 ```
 
-Creates a temporary source copy with no environment, node_modules, build, or database; runs the documented startup command; fetches the built frontend and its JS asset; issues/revokes; restarts; and verifies persistence. It removes only its own temporary copy. Results and installation output are in `verification/startup-results.json` and `verification/startup.log`.
+Creates a temporary source copy with no environment, node_modules, build, or database; runs the documented startup command; fetches the built frontend and its JS asset; issues/revokes; restarts; and verifies persistence. It also starts the browser fixture before any `tmp` directory exists in the copy. It removes only its own temporary copy. Results and installation output are in `verification/startup-results.json` and `verification/startup.log`.
 
 ### Observed results
 
-The committed reports contain actual measurements, machine/runtime details and timestamps. On the implementation machine, all ten HTTP scenarios and all seven browser tests passed. The full 100,000-row export took approximately 0.63 seconds; filtered exports took 0.30-0.57 seconds; overlapping list requests took 0.05-0.08 seconds. Clean startup took about 19 seconds and restart about 7 seconds. These are local measurements, not a performance guarantee on other hardware.
+The committed reports contain actual measurements, machine/runtime details and timestamps. On the implementation machine, all ten acceptance scenarios, seven additional review checks and eight browser tests passed. The latest full 100,000-row export took approximately 0.66 seconds; filtered exports took 0.33-0.57 seconds; overlapping list requests took 0.06-0.08 seconds. Clean startup took about 18 seconds and restart about 7 seconds; the fresh browser fixture also passed. These are local measurements, not a performance guarantee on other hardware.
 
 ## Generate a large dataset manually
 
@@ -124,9 +132,9 @@ All `/api` routes require `Authorization: Bearer <demo-token>`. Tenant IDs never
 | `GET /api/me` | Current actor, tenant and timezone |
 | `GET /api/courses` | Current tenant's courses |
 | `GET /api/certificates` | `search`, `sort`, `direction`, `page`, `page_size`; returns `items,total,page,page_size` |
-| `GET /api/certificates/{id}` | Certificate, tenant-local timestamp and audit events |
+| `GET /api/certificates/{id}` | Certificate, tenant-local timestamp and audit events from one read snapshot |
 | `POST /api/courses/{id}/issue` | Empty JSON object `{}` and required `Idempotency-Key` header; returns operation ID, completed status, counts, per-learner outcomes |
-| `POST /api/certificates/{id}/revoke` | No body required; repeat returns the unchanged revoked certificate |
+| `POST /api/certificates/{id}/revoke` | No body required; returns committed certificate and audit events; repeat returns the unchanged revoked certificate |
 | `GET /api/certificates/export.csv` | Same search/sort as list; pagination does not limit the exported rows |
 
 Sort fields: `learner`, `course`, `serial`, `issue_date`, `status`. Directions: `asc`, `desc`. Default: local `issue_date desc`. Every sort adds `certificate.id asc` as its final tie-breaker. Pages start at 1; page size is 1-100 (API default 20, UI 10). Search matches learner name or serial, trims surrounding whitespace, treats `%`/`_` literally, and uses SQLite's ASCII case-insensitive matching. Full Unicode case folding is not implemented.
@@ -136,9 +144,10 @@ CSV columns: `learner_name,course_title,serial_number,issue_date`. `issue_date` 
 ## Correctness choices
 
 - **Tenant integrity:** Every entity is tenant-bound; composite foreign keys enforce tenant-safe enrollment/certificate/audit relationships. Every connection enables foreign-key checks.
-- **Retry durability:** A key is scoped to `(tenant,actor,key)`. A canonical fingerprint includes the course and entire JSON payload. Reuse with a different request is 409. The original response is persisted, including issued/skipped/failed outcomes, and replayed after restarts.
+- **Retry durability:** A key is scoped to `(tenant,actor,key)`. A canonical fingerprint includes the course and entire JSON payload. Reuse with a different well-formed JSON request is 409, including changes to the JSON type. New operations still require an empty JSON object. The original response is persisted, including issued/skipped/failed outcomes, and replayed after restarts.
 - **Atomicity:** `BEGIN IMMEDIATE` serializes issuance/revocation writes. One operation transaction contains certificate changes, audits and result storage. Per-learner integrity failures roll back to a savepoint. Infrastructure errors roll back the whole operation and do not report success.
 - **Constraints:** Unique tenant/course/learner certificates and unique certificate/action audit events defend against duplicate side effects independently of the UI.
+- **Detail consistency:** Certificate state and audit events are read in one database snapshot. Revocation returns both from its write transaction; the UI applies that committed response directly, so a failed follow-up read cannot leave it displaying ACTIVE.
 - **Eligibility:** Completed and never certified. A revoked certificate remains an existing certificate; automatic reissue is not supported. Incomplete learners are skipped with `incomplete`; existing certificates with `already_certified`.
 - **Dates:** UTC is authoritative. IANA timezone conversion derives display timestamps and a materialized local calendar date. Tenant timezones are fixed in this demo; there is no timezone-edit workflow.
 - **Exports:** Shared SQL filter/order construction, whitelist-only sort identifiers, parameterized search, separate read connection/snapshot, fetch batches of 500, CSV writer for correct escaping, generator response and cleanup on close. The browser downloads a Blob, so browser memory grows with the CSV; server-side Python does not build the full CSV in memory.

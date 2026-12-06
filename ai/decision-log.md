@@ -36,3 +36,14 @@ The initially selected Vite version produced an npm audit warning. Updated to th
 - Launcher/Vite correction: `8ba9bdc`; complete Python pinning and clean-start evidence: `3861c17`.
 - Verification: [clean-start results](../verification/startup-results.json), [startup log](../verification/startup.log), [HTTP results](../verification/results.json).
 - The clean-start test installs into a fresh copied source tree with no environment/build/database, serves the frontend, then restarts and confirms persisted issuance/revocation.
+
+## 5. Final review: fix demonstrated consistency and validation gaps
+
+The user requested an additional final review in the same session. Added deterministic regressions before changing application behavior. They reproduced three backend issues: mixed-snapshot certificate/audit detail, changed JSON type returning 400 instead of an idempotency conflict, and oversized IDs returning 500. A browser regression also reproduced ACTIVE remaining visible after a successful revoke followed by a failed detail refresh.
+
+- Failing-check checkpoint: `4fb24c8`; fixes and final regression evidence: `37e4b5c`.
+- Fixed detail reads with a transaction snapshot and returned certificate plus audit directly from the revoke transaction. React now applies that committed result rather than depending on another GET.
+- Moved new-payload validation after stored-key fingerprint comparison and bounded route IDs to SQLite's integer domain.
+- Also corrected fresh-checkout test harnesses to create their ignored temporary directory; an isolated startup check now proves this path.
+- Evidence: [final review and requirement matrix](../verification/final-review.md), [original backend failures](../verification/review-before-fixes.json), [original browser failure](../verification/review-ui-before-fixes.json), [passing review checks](../verification/review-results.json), [passing browser results](../verification/ui-results.json).
+- Additional checks confirmed mixed per-learner rollback, whole-operation rollback/retry, revoked/empty behavior and exact DST transition boundaries without requiring application changes.
