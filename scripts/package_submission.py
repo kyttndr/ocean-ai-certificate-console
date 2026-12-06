@@ -2,8 +2,10 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import tempfile
 import zipfile
@@ -127,7 +129,13 @@ is a portable supplement, not a substitute for granting access to that repositor
             assert (checkout / name).read_bytes() == data, f'Bundle checkout mismatch: {name}'
     finally:
         assert check_dir.is_relative_to(temp_root.resolve()) and check_dir.name.startswith('submission-check-')
-        shutil.rmtree(check_dir)
+        def remove_readonly(function, path, _error):
+            # Git marks pack files read-only on Windows. Only adjust this isolated clone.
+            assert Path(path).resolve().is_relative_to(check_dir)
+            if not os.access(path, os.W_OK):
+                os.chmod(path, stat.S_IREAD | stat.S_IWRITE)
+            function(path)
+        shutil.rmtree(check_dir, onerror=remove_readonly)
 
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     (output / 'START-HERE.txt').write_text(start_here, encoding='utf-8')
