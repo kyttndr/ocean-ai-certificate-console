@@ -122,3 +122,19 @@ test('mobile viewport keeps primary workflows usable',async({page})=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   await page.screenshot({path:'../verification/mobile.png',fullPage:true});
 });
+
+test('successful revocation stays revoked if subsequent detail reads fail',async({page})=>{
+  await page.goto('/');
+  await page.getByLabel('Actor',{exact:true}).selectOption('1');
+  await page.getByRole('button',{name:'View certificate for Casey Jones'}).click();
+  await expect(page.getByRole('dialog').locator('.badge')).toHaveText('ACTIVE');
+  // Initial detail succeeded. A separate refresh is now unavailable.
+  await page.route('**/api/certificates/2',route=>route.fulfill({
+    status:503,contentType:'application/json',body:JSON.stringify({error:'Detail temporarily unavailable'}),
+  }));
+  await page.getByRole('button',{name:'Revoke certificate',exact:true}).click();
+  await page.getByRole('button',{name:'Confirm revocation'}).click();
+  await expect(page.getByRole('dialog').locator('.badge')).toHaveText('REVOKED');
+  await expect(page.getByRole('dialog').locator('.audit li')).toHaveCount(2);
+  await expect(page.getByRole('button',{name:'Revoke certificate',exact:true})).toHaveCount(0);
+});

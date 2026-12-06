@@ -1,0 +1,60 @@
+{
+  "started_at": "2026-12-06T20:35:48.639548+00:00",
+  "checks": [
+    {
+      "scenario": "oversized_ids",
+      "status": "FAIL",
+      "error": "('/api/certificates/9223372036854775808', 500, 404, b'{\"error\":\"Unexpected server error.\"}\\n')",
+      "seconds": 0.042
+    },
+    {
+      "scenario": "changed_json_type",
+      "status": "FAIL",
+      "error": "('/api/courses/1/issue', 400, 409, b'{\"error\":\"A JSON object is required.\"}\\n')",
+      "seconds": 0.024
+    },
+    {
+      "scenario": "detail_snapshot",
+      "status": "FAIL",
+      "error": "('ACTIVE', ['issued', 'revoked'])",
+      "seconds": 0.013
+    },
+    {
+      "scenario": "partial_failure",
+      "status": "PASS",
+      "details": {
+        "successful_neighbors_preserved": true,
+        "failed_learner_recoverable_under_new_key": true
+      },
+      "seconds": 0.044
+    },
+    {
+      "scenario": "whole_operation_rollback",
+      "status": "PASS",
+      "details": {
+        "whole_transaction_rolled_back": true,
+        "same_key_retry_succeeds": true
+      },
+      "seconds": 0.051
+    },
+    {
+      "scenario": "revoked_and_empty",
+      "status": "PASS",
+      "details": {
+        "revoked_not_reissued": true,
+        "empty_operation_replayed": true,
+        "empty_csv_header": true
+      },
+      "seconds": 0.046
+    },
+    {
+      "scenario": "dst_transitions",
+      "status": "PASS",
+      "details": {
+        "sydney_fold_and_gap": "four exact UTC conversion boundaries verified"
+      },
+      "seconds": 0.001
+    }
+  ],
+  "finished_at": "2026-12-06T20:35:49.077439+00:00"
+}
