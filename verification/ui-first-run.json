@@ -1,0 +1,482 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\playwright.config.js",
+    "rootDir": "C:/Users/kyoto/OneDrive/Documents/ChatGPT/Take Home/frontend/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../verification/ui-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/Users/kyoto/OneDrive/Documents/ChatGPT/Take Home/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/kyoto/OneDrive/Documents/ChatGPT/Take Home/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "\"C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\.venv\\Scripts\\python.exe\" scripts/ui_server.py",
+      "cwd": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home",
+      "url": "http://127.0.0.1:8011",
+      "reuseExistingServer": false,
+      "timeout": 15000
+    }
+  },
+  "suites": [
+    {
+      "title": "console.spec.js",
+      "file": "console.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "list, search, sorting, pagination, local date and tenant switch",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1340,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('cell', { name: 'Casey Jones' })\nExpected: visible\nError: strict mode violation: getByRole('cell', { name: 'Casey Jones' }) resolved to 2 elements:\n    1) <td class=\"learner\">…</td> aka getByRole('cell', { name: 'CJ Casey Jones' })\n    2) <td>…</td> aka getByRole('cell', { name: 'View certificate for Casey' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Casey Jones' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('cell', { name: 'Casey Jones' })\nExpected: visible\nError: strict mode violation: getByRole('cell', { name: 'Casey Jones' }) resolved to 2 elements:\n    1) <td class=\"learner\">…</td> aka getByRole('cell', { name: 'CJ Casey Jones' })\n    2) <td>…</td> aka getByRole('cell', { name: 'View certificate for Casey' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Casey Jones' })\u001b[22m\n\n    at C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js:24:61",
+                    "location": {
+                      "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                      "column": 61,
+                      "line": 24
+                    },
+                    "snippet": "  22 |   await page.screenshot({path:'../verification/desktop.png',fullPage:true});\n  23 |   await page.getByLabel('Actor',{exact:true}).selectOption('1');\n> 24 |   await expect(page.getByRole('cell',{name:'Casey Jones'})).toBeVisible();\n     |                                                             ^\n  25 |   await expect(page.getByRole('cell',{name:'2026-01-10 21:30',exact:true})).toBeVisible();\n  26 |   await expect(page.getByText('Sam Rivera',{exact:true})).toHaveCount(0);\n  27 |   expect(errors).toEqual([]);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                        "column": 61,
+                        "line": 24
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('cell', { name: 'Casey Jones' })\nExpected: visible\nError: strict mode violation: getByRole('cell', { name: 'Casey Jones' }) resolved to 2 elements:\n    1) <td class=\"learner\">…</td> aka getByRole('cell', { name: 'CJ Casey Jones' })\n    2) <td>…</td> aka getByRole('cell', { name: 'View certificate for Casey' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Casey Jones' })\u001b[22m\n\n\n  22 |   await page.screenshot({path:'../verification/desktop.png',fullPage:true});\n  23 |   await page.getByLabel('Actor',{exact:true}).selectOption('1');\n> 24 |   await expect(page.getByRole('cell',{name:'Casey Jones'})).toBeVisible();\n     |                                                             ^\n  25 |   await expect(page.getByRole('cell',{name:'2026-01-10 21:30',exact:true})).toBeVisible();\n  26 |   await expect(page.getByText('Sam Rivera',{exact:true})).toHaveCount(0);\n  27 |   expect(errors).toEqual([]);\n    at C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js:24:61"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:21:46.436Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-list-search-sortin-7e3d2-ocal-date-and-tenant-switch\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-list-search-sortin-7e3d2-ocal-date-and-tenant-switch\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-list-search-sortin-7e3d2-ocal-date-and-tenant-switch\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                    "column": 61,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c871e89a7b4c9a04dd9e-2d163c6ff7b33aa85f1c",
+          "file": "console.spec.js",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "bulk issue disables double submission; failed transport reuses the key",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 864,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('cell', { name: 'Alex Lee' })\nExpected: visible\nError: strict mode violation: getByRole('cell', { name: 'Alex Lee' }) resolved to 2 elements:\n    1) <td class=\"learner\">…</td> aka getByRole('cell', { name: 'AL Alex Lee' })\n    2) <td>…</td> aka getByRole('cell', { name: 'View certificate for Alex Lee' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Alex Lee' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('cell', { name: 'Alex Lee' })\nExpected: visible\nError: strict mode violation: getByRole('cell', { name: 'Alex Lee' }) resolved to 2 elements:\n    1) <td class=\"learner\">…</td> aka getByRole('cell', { name: 'AL Alex Lee' })\n    2) <td>…</td> aka getByRole('cell', { name: 'View certificate for Alex Lee' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Alex Lee' })\u001b[22m\n\n    at C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js:49:58",
+                    "location": {
+                      "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                      "column": 58,
+                      "line": 49
+                    },
+                    "snippet": "  47 |   await expect(page.getByText('1 issued · 2 skipped · 0 failed')).toBeVisible();\n  48 |   expect(keys).toHaveLength(2);expect(keys[0]).toBe(keys[1]);\n> 49 |   await expect(page.getByRole('cell',{name:'Alex Lee'})).toBeVisible();\n     |                                                          ^\n  50 | });\n  51 |\n  52 | test('detail, cancel, revoke and audit persist after reload',async({page})=>{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                        "column": 58,
+                        "line": 49
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('cell', { name: 'Alex Lee' })\nExpected: visible\nError: strict mode violation: getByRole('cell', { name: 'Alex Lee' }) resolved to 2 elements:\n    1) <td class=\"learner\">…</td> aka getByRole('cell', { name: 'AL Alex Lee' })\n    2) <td>…</td> aka getByRole('cell', { name: 'View certificate for Alex Lee' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Alex Lee' })\u001b[22m\n\n\n  47 |   await expect(page.getByText('1 issued · 2 skipped · 0 failed')).toBeVisible();\n  48 |   expect(keys).toHaveLength(2);expect(keys[0]).toBe(keys[1]);\n> 49 |   await expect(page.getByRole('cell',{name:'Alex Lee'})).toBeVisible();\n     |                                                          ^\n  50 | });\n  51 |\n  52 | test('detail, cancel, revoke and audit persist after reload',async({page})=>{\n    at C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js:49:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:21:49.805Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-bulk-issue-disable-8e5c5-ed-transport-reuses-the-key\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-bulk-issue-disable-8e5c5-ed-transport-reuses-the-key\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-bulk-issue-disable-8e5c5-ed-transport-reuses-the-key\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                    "column": 58,
+                    "line": 49
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c871e89a7b4c9a04dd9e-e49a47f6a69f508de03b",
+          "file": "console.spec.js",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "detail, cancel, revoke and audit persist after reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1131,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:21:53.228Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c871e89a7b4c9a04dd9e-9f388163b5f892240cb9",
+          "file": "console.spec.js",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "export preserves search and sort, includes all pages",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 642,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:21:54.760Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c871e89a7b4c9a04dd9e-f996e98769c30d01d332",
+          "file": "console.spec.js",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "loading, server error and retry are visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 336,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:21:55.414Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c871e89a7b4c9a04dd9e-57aebc4be3d8c6c33dcf",
+          "file": "console.spec.js",
+          "line": 88,
+          "column": 1
+        },
+        {
+          "title": "late East response cannot replace West data",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 366,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('cell', { name: 'Casey Jones' })\nExpected: visible\nError: strict mode violation: getByRole('cell', { name: 'Casey Jones' }) resolved to 2 elements:\n    1) <td class=\"learner\">…</td> aka getByRole('cell', { name: 'CJ Casey Jones' })\n    2) <td>…</td> aka getByRole('cell', { name: 'View certificate for Casey' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Casey Jones' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('cell', { name: 'Casey Jones' })\nExpected: visible\nError: strict mode violation: getByRole('cell', { name: 'Casey Jones' }) resolved to 2 elements:\n    1) <td class=\"learner\">…</td> aka getByRole('cell', { name: 'CJ Casey Jones' })\n    2) <td>…</td> aka getByRole('cell', { name: 'View certificate for Casey' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Casey Jones' })\u001b[22m\n\n    at C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js:113:61",
+                    "location": {
+                      "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                      "column": 61,
+                      "line": 113
+                    },
+                    "snippet": "  111 |   await page.goto('/');await seen;\n  112 |   await page.getByLabel('Actor',{exact:true}).selectOption('1');\n> 113 |   await expect(page.getByRole('cell',{name:'Casey Jones'})).toBeVisible();release();\n      |                                                             ^\n  114 |   await expect(page.getByText('1 records')).toBeVisible();\n  115 |   await expect(page.getByRole('cell',{name:'Sam Rivera'})).toHaveCount(0);\n  116 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                        "column": 61,
+                        "line": 113
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('cell', { name: 'Casey Jones' })\nExpected: visible\nError: strict mode violation: getByRole('cell', { name: 'Casey Jones' }) resolved to 2 elements:\n    1) <td class=\"learner\">…</td> aka getByRole('cell', { name: 'CJ Casey Jones' })\n    2) <td>…</td> aka getByRole('cell', { name: 'View certificate for Casey' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('cell', { name: 'Casey Jones' })\u001b[22m\n\n\n  111 |   await page.goto('/');await seen;\n  112 |   await page.getByLabel('Actor',{exact:true}).selectOption('1');\n> 113 |   await expect(page.getByRole('cell',{name:'Casey Jones'})).toBeVisible();release();\n      |                                                             ^\n  114 |   await expect(page.getByText('1 records')).toBeVisible();\n  115 |   await expect(page.getByRole('cell',{name:'Sam Rivera'})).toHaveCount(0);\n  116 | });\n    at C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js:113:61"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:21:55.761Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-late-East-response-cannot-replace-West-data\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-late-East-response-cannot-replace-West-data\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-late-East-response-cannot-replace-West-data\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                    "column": 61,
+                    "line": 113
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c871e89a7b4c9a04dd9e-cfdf131645e5a2982df3",
+          "file": "console.spec.js",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "mobile viewport keeps primary workflows usable",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 439,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js:122:92",
+                    "location": {
+                      "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                      "column": 92,
+                      "line": 122
+                    },
+                    "snippet": "  120 |   await expect(page.getByRole('button',{name:'Issue eligible learners'})).toBeVisible();\n  121 |   await expect(page.locator('tbody tr').first()).toBeVisible();\n> 122 |   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);\n      |                                                                                            ^\n  123 |   await page.screenshot({path:'../verification/mobile.png',fullPage:true});\n  124 | });\n  125 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                        "column": 92,
+                        "line": 122
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  120 |   await expect(page.getByRole('button',{name:'Issue eligible learners'})).toBeVisible();\n  121 |   await expect(page.locator('tbody tr').first()).toBeVisible();\n> 122 |   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);\n      |                                                                                            ^\n  123 |   await page.screenshot({path:'../verification/mobile.png',fullPage:true});\n  124 | });\n  125 |\n    at C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js:122:92"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T20:21:57.620Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-mobile-viewport-keeps-primary-workflows-usable\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-mobile-viewport-keeps-primary-workflows-usable\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\test-results\\console-mobile-viewport-keeps-primary-workflows-usable\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\frontend\\tests\\console.spec.js",
+                    "column": 92,
+                    "line": 122
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c871e89a7b4c9a04dd9e-b3918bf01efdc5770354",
+          "file": "console.spec.js",
+          "line": 118,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T20:21:43.979Z",
+    "duration": 14862.807,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

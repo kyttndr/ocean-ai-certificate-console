@@ -37,7 +37,8 @@ TOKENS={'east':'east-demo-token','west':'west-demo-token','invalid':'invalid'}
 class Server:
     def __init__(self,path,config=None):
         self.path=path
-        self.server=create_server(create_app(path,config),host='127.0.0.1',port=0,threads=8)
+        self.app=create_app(path,config)
+        self.server=create_server(self.app,host='127.0.0.1',port=0,threads=8)
         self.base=f'http://127.0.0.1:{self.server.effective_port}'
         self.thread=threading.Thread(target=self.server.run,daemon=True)
         self.thread.start()
@@ -93,6 +94,14 @@ def a1(server):
         assert server.call('/api/certificates?search=Alex',actor)['total']==0
     for actor in (None,'invalid'):server.call('/api/certificates',actor,expected=401)
     assert counts(server.path)==before
+    east=server.call('/api/courses/1/issue',method='POST',payload={},key='shared-name')
+    west=server.call('/api/courses/2/issue','west','POST',{},'shared-name')
+    assert east['operation_id']!=west['operation_id']
+    for actor,tenant in [('east',1),('west',2)]:
+        matches=server.call('/api/certificates?search=Alex',actor)['items']
+        assert len(matches)==1 and matches[0]['tenant_id']==tenant and matches[0]['course_title']=='Safety 101'
+        export=list(csv.DictReader(io.StringIO(server.call('/api/certificates/export.csv?search=Alex',actor).decode())))
+        assert [r['serial_number'] for r in export]==[matches[0]['serial']]
     return {'unauthorized_side_effects':0,'directions_tested':2}
 
 
@@ -187,6 +196,8 @@ def failure_case(server):
 
 def a6(server,expected):
     measurements=[]
+    active=threading.Event()
+    server.app.config['TEST_EXPORT_OBSERVER']=lambda state: active.set() if state=='started' else active.clear()
     for sort,direction in [('learner','asc'),('issue_date','desc'),('course','asc')]:
         subset=[r for r in expected if 'batch' in r['learner_name'].lower()]
         field={'learner':'learner_name','issue_date':'issue_date','course':'course_title'}[sort]
@@ -202,6 +213,7 @@ def a6(server,expected):
             with urlopen(req,timeout=60) as response:
                 first=response.read(256)
                 # Keep this response open while a separate HTTP connection reads the list.
+                assert active.is_set(),'Export generator must still be active when list request starts'
                 list_start=time.perf_counter()
                 listing=server.call('/api/certificates?'+query+'&page_size=100')
                 list_elapsed=time.perf_counter()-list_start
@@ -216,7 +228,7 @@ def a6(server,expected):
             digest=hashlib.sha256(body).hexdigest()
             if previous:assert digest==previous
             previous=digest
-            measurements.append({'sort':sort,'direction':direction,'iteration':iteration+1,'rows':len(exported),'seconds':round(elapsed,3),'concurrent_list_seconds':round(list_elapsed,3),'sha256':digest})
+            measurements.append({'sort':sort,'direction':direction,'iteration':iteration+1,'rows':len(exported),'seconds':round(elapsed,3),'concurrent_list_seconds':round(list_elapsed,3),'export_active_at_list_request':True,'sha256':digest})
     start=time.perf_counter()
     body=server.call('/api/certificates/export.csv')
     elapsed=time.perf_counter()-start

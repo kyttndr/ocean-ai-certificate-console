@@ -1,10 +1,15 @@
 """Create a separate deterministic export fixture; refuses the default demo database."""
 import argparse
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+VENV = ROOT/'.venv'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
+if __name__=='__main__' and sys.prefix==sys.base_prefix and VENV.exists():
+    raise SystemExit(subprocess.call([str(VENV),str(Path(__file__).resolve()),*sys.argv[1:]],cwd=ROOT))
 sys.path.insert(0,str(ROOT))
 from backend.db import connect, initialize, local_values
 

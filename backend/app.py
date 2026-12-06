@@ -256,7 +256,10 @@ def create_app(database, test_config=None):
         def generate():
             buffer = io.StringIO(newline='')
             writer = csv.writer(buffer)
+            observer = app.config.get('TEST_EXPORT_OBSERVER')
             try:
+                if observer:
+                    observer('started')
                 writer.writerow(['learner_name','course_title','serial_number','issue_date'])
                 yield buffer.getvalue()
                 while True:
@@ -270,6 +273,8 @@ def create_app(database, test_config=None):
                     yield buffer.getvalue()
             finally:
                 connection.close()
+                if observer:
+                    observer('finished')
         response = Response(generate(),mimetype='text/csv',headers={
             'Content-Disposition':'attachment; filename="certificates.csv"',
             'Cache-Control':'no-store'})

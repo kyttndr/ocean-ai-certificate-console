@@ -1,0 +1,31 @@
+{
+  "isolated_copy": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\tmp\\clean-start-1cd1hk_g",
+  "initially_absent": [
+    ".venv",
+    "frontend/node_modules",
+    "frontend/dist",
+    "data"
+  ],
+  "checks": [
+    {
+      "run": 1,
+      "status": "PASS",
+      "seconds": 18.67,
+      "checks": [
+        "built_frontend_served",
+        "actor_resolved",
+        "demo_seeded"
+      ]
+    },
+    {
+      "run": 2,
+      "status": "PASS",
+      "seconds": 6.89,
+      "checks": [
+        "built_frontend_served",
+        "actor_resolved",
+        "database_persisted"
+      ]
+    }
+  ]
+}

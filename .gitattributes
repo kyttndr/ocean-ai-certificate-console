@@ -1,0 +1,3 @@
+* text=auto
+ai/sessions/*.jsonl -text
+*.png binary
