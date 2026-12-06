@@ -9,7 +9,7 @@ The product and review work are implemented and verified. The current package is
 3. **Refresh this chat's native evidence after the chat ends.** Run the command below, then inspect any newly included material for credentials or private third-party information. If redaction is needed, use narrow `[REDACTED: reason]` replacements without changing substance. The current snapshot's exact boundary is in `ai/capture.json`.
 4. **Commit the final candidate work and evidence.** Preserve existing history; do not squash it away. Review `git status`, ensure the intended files are committed, and obtain the final SHA using `git rev-parse HEAD`.
 5. **Rebuild the package from that clean final commit.** Run `python scripts/package_submission.py`. It creates a new SHA-specific package and verifies the ZIP, hashes, required files and independent Git-bundle restoration. Use the new package, not an older snapshot containing the empty Section 6 file.
-6. **Publish the repository and verify reviewer access.** The assessment asks for a repository URL with full Git history and the final commit SHA. Push the submission branch to your chosen repository and confirm the reviewer can open that exact commit. The private repository is https://github.com/kyttndr/ocean-ai-certificate-console. The full Git history has been pushed and the private visibility verified; no email has been sent. Reviewer access still needs to be arranged. The ZIP/bundle supplements the required repository URL.
+6. **Publish the repository and verify reviewer access.** The assessment asks for a repository URL with full Git history and the final commit SHA. Push the submission branch to your chosen repository and confirm the reviewer can open that exact commit. The public repository is https://github.com/kyttndr/ocean-ai-certificate-console. The full Git history has been pushed. The candidate explicitly approved public visibility, and anonymous access has been verified. No email has been sent. The ZIP/bundle supplements the required repository URL.
 7. **Send the submission to `michael.wang@teohcapital.com`.** Include the repository URL, full final commit SHA, startup command, and any honest remaining limitations. Attach/link the verified ZIP only if useful. Retain the original logs and package checks.
 
 ## Post-chat evidence refresh
@@ -62,6 +62,6 @@ See `verification/final-review.md` and the machine-readable reports for exact ev
 - [ ] The actual timeline is retained honestly. The assessment's one-hour limit includes planning, documentation and packaging; do not fabricate timestamps or claim compliance without checking the recorded timeline.
 - [ ] The final commit contains intended changes and the working tree is clean.
 - [ ] The package matches that final SHA, and `package-checks.json` reports PASS.
-- [x] Private repository created and full Git history pushed; remote commit IDs verified against local history.
-- [ ] Grant the assessment reviewer access to the private repository and verify that access.
+- [x] Repository published with full Git history; remote commit IDs verified against local history.
+- [x] Public access explicitly approved and verified without authentication; the reviewer needs no invitation.
 - [ ] The submission email has been sent by you or under a separate explicit instruction.

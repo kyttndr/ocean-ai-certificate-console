@@ -50,3 +50,7 @@ The candidate explicitly authorized creation of the private GitHub repository ht
 ## GitHub publication verification
 
 The repository was created as private under `kyttndr/ocean-ai-certificate-console`, and the complete branch history was pushed without rewriting commits. The GitHub connector confirmed private visibility and the default branch `codex/certificate-console`. The initial publication check compared all 13 remote commit IDs with local history and found an exact match. Later evidence-only commits are pushed as ordinary fast-forwards. Reviewer access and the submission email remain pending.
+
+## Explicit public-visibility approval
+
+After initially requesting a private repository, the candidate explicitly approved making the entire repository public, including the full Git history, original AI conversations/tool logs, Section 6 answers, recorded email addresses and local paths. This approval followed an automatic review rejection that explained the exposure. The repository visibility was then changed to public and anonymous GitHub API access returned HTTP 200 with `private: false`. No invitation is required for read access. The submission email remains an unsent Gmail draft.
