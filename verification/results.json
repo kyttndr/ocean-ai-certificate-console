@@ -1,0 +1,163 @@
+{
+  "started_at": "2026-12-06T20:20:21.701306+00:00",
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "checks": [
+    {
+      "scenario": "A1",
+      "status": "PASS",
+      "seconds": 0.135,
+      "details": {
+        "unauthorized_side_effects": 0,
+        "directions_tested": 2
+      }
+    },
+    {
+      "scenario": "A2",
+      "status": "PASS",
+      "seconds": 0.307,
+      "details": {
+        "concurrent_same_key_callers": 8,
+        "same_response": true,
+        "new_key_callers": 8
+      }
+    },
+    {
+      "scenario": "A3",
+      "status": "PASS",
+      "seconds": 0.093,
+      "details": {
+        "conflicting_race_statuses": [
+          200,
+          409
+        ],
+        "original_result_preserved": true
+      }
+    },
+    {
+      "scenario": "A4",
+      "status": "PASS",
+      "seconds": 0.034,
+      "details": {
+        "outcomes": {
+          "failed": 0,
+          "issued": 1,
+          "skipped": 2
+        }
+      }
+    },
+    {
+      "scenario": "A5",
+      "status": "PASS",
+      "seconds": 0.085,
+      "details": {
+        "sydney_summer": "2026-01-11 00:30",
+        "perth": "2026-01-10 21:30",
+        "sydney_winter": "2026-07-10 23:30",
+        "date_ties_verified": true
+      }
+    },
+    {
+      "scenario": "A7",
+      "status": "PASS",
+      "seconds": 0.13,
+      "details": {
+        "revocation_events": 1,
+        "repeat_callers": 8
+      }
+    },
+    {
+      "scenario": "failure",
+      "status": "PASS",
+      "seconds": 0.058,
+      "details": {
+        "orphan_certificates": 0,
+        "orphan_audits": 0,
+        "failed_response_replayed": true
+      }
+    },
+    {
+      "scenario": "restart",
+      "status": "PASS",
+      "seconds": 0.06,
+      "details": {
+        "persisted_operation_and_revocation": true
+      }
+    },
+    {
+      "scenario": "validation",
+      "status": "PASS",
+      "seconds": 0.05,
+      "details": {
+        "invalid_requests_rejected": true,
+        "cross_tenant_fk_enforced": true
+      }
+    },
+    {
+      "scenario": "A6",
+      "status": "PASS",
+      "seconds": 7.376,
+      "details": {
+        "filtered_exports": [
+          {
+            "sort": "learner",
+            "direction": "asc",
+            "iteration": 1,
+            "rows": 66666,
+            "seconds": 0.346,
+            "concurrent_list_seconds": 0.071,
+            "sha256": "8622fdd1a14cbe33a257aeed4c8052848f1dd8d106aeafc1bb87b0bf653ba8e0"
+          },
+          {
+            "sort": "learner",
+            "direction": "asc",
+            "iteration": 2,
+            "rows": 66666,
+            "seconds": 0.351,
+            "concurrent_list_seconds": 0.068,
+            "sha256": "8622fdd1a14cbe33a257aeed4c8052848f1dd8d106aeafc1bb87b0bf653ba8e0"
+          },
+          {
+            "sort": "issue_date",
+            "direction": "desc",
+            "iteration": 1,
+            "rows": 66666,
+            "seconds": 0.586,
+            "concurrent_list_seconds": 0.053,
+            "sha256": "0b74d93b059ed6f392fb5f321817e68ddeb0775ffbd3be22c8204d6172e10054"
+          },
+          {
+            "sort": "issue_date",
+            "direction": "desc",
+            "iteration": 2,
+            "rows": 66666,
+            "seconds": 0.584,
+            "concurrent_list_seconds": 0.064,
+            "sha256": "0b74d93b059ed6f392fb5f321817e68ddeb0775ffbd3be22c8204d6172e10054"
+          },
+          {
+            "sort": "course",
+            "direction": "asc",
+            "iteration": 1,
+            "rows": 66666,
+            "seconds": 0.336,
+            "concurrent_list_seconds": 0.082,
+            "sha256": "a5b451c3aba011b13a308e0f70469fbf0eee3609f08f759499d05818ef01474c"
+          },
+          {
+            "sort": "course",
+            "direction": "asc",
+            "iteration": 2,
+            "rows": 66666,
+            "seconds": 0.319,
+            "concurrent_list_seconds": 0.071,
+            "sha256": "a5b451c3aba011b13a308e0f70469fbf0eee3609f08f759499d05818ef01474c"
+          }
+        ],
+        "unfiltered_rows": 100000,
+        "unfiltered_seconds": 0.728
+      }
+    }
+  ],
+  "finished_at": "2026-12-06T20:20:30.072239+00:00"
+}

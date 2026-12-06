@@ -1,0 +1,8 @@
+{
+  "captured_at": "2026-12-06T20:19:48.537833+00:00",
+  "last_record_at": "2026-12-06T20:19:47.672Z",
+  "records": 146,
+  "bytes": 1516170,
+  "session_id": "01a24cf7-f6e1-7471-beff-51f5072383a9",
+  "limitation": "Live snapshot. The export tool result, subsequent final commit and final chat reply are necessarily after this snapshot. Rerun this script after the chat ends for a complete final export."
+}
