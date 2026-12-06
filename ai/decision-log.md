@@ -1,7 +1,38 @@
 # Decision log
 
-Entries will link actual sessions, commits and verification evidence. No fabricated AI errors.
+All entries refer to original Codex session **01a24cf7-f6e1-7471-beff-51f5072383a9**, preserved in [the session JSONL](sessions/01a24cf7-f6e1-7471-beff-51f5072383a9.jsonl). The transcript contains the actual suggestions, commands, failures and corrections; this log is an index, not replacement evidence.
 
-1. Accepted: SQLite with explicit transactions and durable operation responses. This makes retries replay the original issued/skipped/failed results, rather than recalculating a different result. Verification: A2 and A3, pending implementation.
-2. Design tradeoff: one synchronous transaction per bulk operation, with SQLite serializing writes. This is deliberately small; no job queue is introduced for this assessment. Exports use separate read connections and bounded streaming batches. Verification: A2 and A6, pending implementation.
-3. Correction to the planning scope: verify the real HTTP server and disk-backed database, not only handler functions; simultaneous requests and restart persistence are part of verification. Verification pending. This is a verification decision, not a claim that an AI bug occurred.
+## 1. Accepted: durable idempotency and atomic audits
+
+Accepted the planning recommendation to store the canonical request fingerprint and original per-learner response in SQLite, in the same transaction as certificates and issuance audits. Recomputing outcomes would incorrectly turn the first response's `issued` into `skipped` on replay. Unique certificate and audit constraints provide a second defense.
+
+- Implementation commit: `8ba9bdc` (`backend/app.py`, `backend/db.py`).
+- Verification: [A2/A3/restart results](../verification/results.json); eight simultaneous callers return the same logical operation; conflicting reuse returns 409; original response survives restart.
+- Browser evidence: [UI results](../verification/ui-results.json), test `bulk issue disables double submission; failed transport reuses the key`. The first request commits but its browser response is deliberately lost; the UI retries with the same key.
+
+## 2. Corrected: mobile overflow in AI-generated CSS
+
+The first browser run found a real layout defect: the visually hidden Actions label was absolutely positioned relative to the page instead of the horizontally scrollable table. At a 390px viewport it expanded document scroll width to 629px. Corrected `.table-wrap` to establish a relative positioning context. The table still scrolls horizontally, but the whole page no longer overflows.
+
+- Correction commit: `3861c17`.
+- Before: [first UI results](../verification/ui-first-run.json), [mobile screenshot](../verification/mobile-before-fix.png).
+- After: [passing UI results](../verification/ui-results.json), [mobile screenshot](../verification/mobile.png).
+- The original failed test and DOM diagnostic are in the same session log. Three other first-run failures were ambiguous test locators matching both the learner cell and the View button, not tenant-isolation defects; these were corrected without weakening the behavior assertions.
+
+## 3. Tradeoff: synchronous SQLite writes, streamed exports
+
+Selected one synchronous transaction per course issuance rather than adding a queue and job service. SQLite serializes writers, while WAL and eight Waitress threads allow separate export/list reads. Large-course bulk issuance is explicitly outside the measured performance claim; the 100,000-row requirement applies to export. Export uses a read snapshot, batches of 500 and a stable ID tie-breaker.
+
+- Implementation: `8ba9bdc`; strengthened export-overlap observation: `3861c17`.
+- Verification: [A6 results](../verification/results.json) compare all 66,666 filtered records for each of six exports and all 100,000 unfiltered records. A test-only observer confirms the server generator is active when concurrent list requests begin. No external request can enable test hooks.
+- Limitations documented in [README](../README.md): one writer, synchronous bulk requests, 30-second busy timeout, browser Blob memory proportional to the downloaded file.
+
+## 4. Corrected: bootstrap runner and dependency version
+
+The initial verification launcher used `os.execv`; the Windows workspace path contains a space and the invocation failed. Replaced it with list-argument `subprocess.call`, then ran the full HTTP suite successfully. The first network and loopback attempts were blocked by the sandbox; reran the same scoped operations with approved escalation, rather than substituting mocked checks.
+
+The initially selected Vite version produced an npm audit warning. Updated to the compatible patched version reported by npm (`7.3.8`) before the first successful build; npm then reported zero vulnerabilities. Python direct/transitive dependencies and the npm lockfile are pinned.
+
+- Launcher/Vite correction: `8ba9bdc`; complete Python pinning and clean-start evidence: `3861c17`.
+- Verification: [clean-start results](../verification/startup-results.json), [startup log](../verification/startup.log), [HTTP results](../verification/results.json).
+- The clean-start test installs into a fresh copied source tree with no environment/build/database, serves the frontend, then restarts and confirms persisted issuance/revocation.

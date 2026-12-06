@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--source',type=Path,required=True)
+    parser.add_argument('--final',action='store_true',help='Use only after the source session has ended.')
     args=parser.parse_args()
     raw=args.source.read_bytes()
     # A live log may end with an incomplete line; retain all complete original records.
@@ -29,10 +30,11 @@ def main():
         writer=csv.writer(file)
         writer.writerow(['session_id','tool','model','started_at','ended_at','export_file','purpose','related_commits'])
         writer.writerow([session_id,'Codex',';'.join(models) or 'not recorded',records[0].get('timestamp',''),
-            records[-1].get('timestamp',''),'ai/sessions/'+destination.name,'Assessment planning, implementation, verification and documentation',';'.join(reversed(commits))])
+            records[-1].get('timestamp','') if args.final else '','ai/sessions/'+destination.name,'Assessment planning, implementation, verification and documentation',';'.join(reversed(commits))])
     capture={'captured_at':datetime.now(timezone.utc).isoformat(),'last_record_at':records[-1].get('timestamp'),
              'records':len(records),'bytes':len(raw),'session_id':session_id,
-             'limitation':'Live snapshot. The export tool result, subsequent final commit and final chat reply are necessarily after this snapshot. Rerun this script after the chat ends for a complete final export.'}
+             'final_export_requested':args.final,
+             'limitation':'Final source snapshot requested after the session ended.' if args.final else 'Live snapshot. The export tool result, subsequent final commit and final chat reply are necessarily after this snapshot. Rerun with --final after the chat ends for a complete final export.'}
     (ROOT/'ai'/'capture.json').write_text(json.dumps(capture,indent=2),encoding='utf-8')
     print(json.dumps(capture))
 

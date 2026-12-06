@@ -1,8 +1,47 @@
-# Evidence completeness
+# AI interaction evidence and completeness declaration
 
-This repository is being implemented with Codex. Preserve the original local session JSONL, including the planning interaction and all implementation tool calls, in ai/sessions/.
+## Tools used
 
-Export snapshots are necessarily bounded by their capture timestamp; final housekeeping after the last snapshot must be disclosed. Session exports may include embedded system/developer context and are not a curated prompt list. Narrow redactions use [REDACTED: reason].
+- Codex desktop, this single interactive chat: planning, code generation, commands, fixes, verification and documentation. Exact recorded model identifiers are preserved in the native JSONL and `session-index.csv`; no unrecorded model name is invented.
+- Codex shell/patch tools: PowerShell, Python, npm, Git, Flask/Waitress, Playwright/Chromium, Poppler and local image inspection. Original tool calls, edits, outputs and failures are in the same chronological session export.
+- Codex web tool: official SQLite, Flask and Python timezone documentation during planning. URLs and responses are in the session export.
+- Codex app tools: runtime dependency discovery and running-summary updates, recorded in the same export.
+- The PDF skill used during initial assessment reading is preserved verbatim in `ai/instructions/pdf-SKILL.md`. Repository instructions are `AGENTS.md`. Other instruction context recorded by Codex remains in its native export.
 
-Section 6 is left entirely to the candidate. No claim is made that it is already completed.
-The assessment's one-hour limit includes planning, documentation and packaging. Record the actual timeline honestly; do not reset it silently for implementation.
+No additional interactive AI session, sub-agent, inline autocomplete or other human assistance was used by this implementation agent. This describes the visible work in this chat; the candidate must disclose any other tools or sessions they used independently.
+
+## Original export
+
+Session ID: `01a24cf7-f6e1-7471-beff-51f5072383a9`.
+
+Original local source:
+
+```text
+C:\Users\kyoto\.codex\sessions\2026\12\06\rollout-2026-12-06T15-07-28-01a24cf7-f6e1-7471-beff-51f5072383a9.jsonl
+```
+
+The repository snapshot copies original complete JSONL records byte-for-byte, rather than rewriting or curating them. `.gitattributes` disables newline conversion for these files. It contains the initial planning chat, rejected/failed runs, tool calls, command outputs and implementation edits as recorded by Codex. Any truncation already present in the native log is retained rather than reconstructed. Complete test reports supplement truncated console output. Application tokens are deliberately public demo constants.
+
+`ai/session-index.csv` identifies the session and related commits. All index/capture timestamps use UTC. `ai/capture.json` records the snapshot's last source record and byte/record count.
+
+## Live-snapshot limitation and final refresh
+
+A running conversation cannot capture its own future final reply. The committed export is complete through the source timestamp in `ai/capture.json`. The export command's result, final evidence commit, final status check and final assistant reply necessarily follow that boundary. This limitation is disclosed rather than treating the snapshot as a completed-session export. `ended_at` remains empty until a final export is requested.
+
+After this chat has ended, run from the repository root:
+
+```powershell
+python scripts/export_evidence.py --final --source 'C:\Users\kyoto\.codex\sessions\2026\12\06\rollout-2026-12-06T15-07-28-01a24cf7-f6e1-7471-beff-51f5072383a9.jsonl'
+git add ai
+git commit -m "Refresh complete final AI interaction evidence"
+```
+
+This captures the final reply and housekeeping, fills the ending timestamp from the final recorded event, and updates the commit index. Use the final source on the same host; do not replace it with a curated prompt list or screenshots. Before external submission, review for any credentials or private third-party data and use narrow `[REDACTED: reason]` replacements if needed.
+
+## Section 6 and assessment timing
+
+`written-answers.md` is intentionally empty. No Section 6 answers were drafted, outlined, translated or polished in this implementation. The candidate must complete it independently and then confirm their own no-AI compliance; that declaration cannot truthfully be made in advance.
+
+The assessment's one-hour limit includes planning, documentation and packaging. The session records planning beginning at 2026-12-06 20:07 UTC and implementation following the user's subsequent request. Those records are retained; no separate clock reset or fabricated completion-time claim is made.
+
+No repository publishing or submission email has been performed.
