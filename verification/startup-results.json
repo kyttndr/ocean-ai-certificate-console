@@ -1,5 +1,5 @@
 {
-  "isolated_copy": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\tmp\\clean-start-1cd1hk_g",
+  "isolated_copy": "C:\\Users\\kyoto\\OneDrive\\Documents\\ChatGPT\\Take Home\\tmp\\clean-start-peop3m2r",
   "initially_absent": [
     ".venv",
     "frontend/node_modules",
@@ -10,7 +10,7 @@
     {
       "run": 1,
       "status": "PASS",
-      "seconds": 18.67,
+      "seconds": 18.23,
       "checks": [
         "built_frontend_served",
         "actor_resolved",
@@ -20,11 +20,20 @@
     {
       "run": 2,
       "status": "PASS",
-      "seconds": 6.89,
+      "seconds": 6.86,
       "checks": [
         "built_frontend_served",
         "actor_resolved",
         "database_persisted"
+      ]
+    },
+    {
+      "run": "browser_fixture",
+      "status": "PASS",
+      "seconds": 1.03,
+      "checks": [
+        "starts_without_preexisting_tmp",
+        "isolated_fixture_seeded"
       ]
     }
   ]

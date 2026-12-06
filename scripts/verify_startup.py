@@ -15,6 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
+    (ROOT/'tmp').mkdir(exist_ok=True)
     work=Path(tempfile.mkdtemp(prefix='clean-start-',dir=ROOT/'tmp')).resolve()
     assert work.is_relative_to((ROOT/'tmp').resolve())
     log_path=ROOT/'verification'/'startup.log'
@@ -66,6 +67,23 @@ def main():
                     report['checks'].append({'run':iteration+1,'status':'PASS','seconds':round(time.monotonic()-start,2),
                         'checks':['built_frontend_served','actor_resolved','database_persisted' if iteration else 'demo_seeded']})
                 finally:stop(process)
+            # Browser verification must also work before the acceptance runner creates tmp/.
+            assert not (work/'tmp').exists()
+            interpreter=work/'.venv'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
+            start=time.monotonic()
+            process=subprocess.Popen([str(interpreter),'scripts/ui_server.py','--port',str(port)],cwd=work,stdout=log,stderr=subprocess.STDOUT,
+                creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0,start_new_session=os.name!='nt')
+            try:
+                while True:
+                    if process.poll() is not None:raise RuntimeError('Browser fixture startup exited; see verification/startup.log')
+                    try:listing=call('/api/certificates');break
+                    except Exception:
+                        if time.monotonic()-start>15:raise TimeoutError('Browser fixture startup timed out')
+                        time.sleep(.1)
+                assert listing['total']==16
+                report['checks'].append({'run':'browser_fixture','status':'PASS','seconds':round(time.monotonic()-start,2),
+                    'checks':['starts_without_preexisting_tmp','isolated_fixture_seeded']})
+            finally:stop(process)
     finally:
         (ROOT/'verification'/'startup-results.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
         # Only the fresh copy created by this invocation is eligible for recursive cleanup.

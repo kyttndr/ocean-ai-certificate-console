@@ -10,6 +10,7 @@ import uuid
 
 from flask import Flask, g, jsonify, request, Response, send_from_directory
 from werkzeug.exceptions import HTTPException
+from werkzeug.routing import BaseConverter, ValidationError
 from .db import connect, initialize, local_values, utc_now
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,9 +26,21 @@ class APIError(Exception):
         self.message, self.status = message, status
 
 
+class DatabaseIDConverter(BaseConverter):
+    """Reject IDs outside SQLite's positive signed-64-bit domain before SQL binding."""
+    regex = r'[0-9]{1,19}'
+
+    def to_python(self, value):
+        identifier = int(value)
+        if not 1 <= identifier <= 2**63 - 1:
+            raise ValidationError()
+        return identifier
+
+
 def create_app(database, test_config=None):
     initialize(database)
     app = Flask(__name__, static_folder=None)
+    app.url_map.converters['dbid'] = DatabaseIDConverter
     app.config.update(DATABASE=str(database), MAX_CONTENT_LENGTH=16384)
     if test_config:
         app.config.update(test_config)
@@ -107,6 +120,13 @@ def create_app(database, test_config=None):
             raise APIError('Certificate not found.',404)
         return row
 
+    def certificate_with_audit(cert_id):
+        result = serialize(certificate(cert_id))
+        result['audit'] = [dict(r) for r in db().execute('''SELECT action,occurred_at,a.email AS actor
+            FROM audit_events e JOIN admins a ON a.id=e.actor_id AND a.tenant_id=e.tenant_id
+            WHERE e.tenant_id=? AND e.certificate_id=? ORDER BY e.id''',(g.actor['tenant_id'],cert_id))]
+        return result
+
     @app.get('/api/me')
     @actor_required
     def me():
@@ -139,24 +159,26 @@ def create_app(database, test_config=None):
             raise
         return jsonify(items=[serialize(r) for r in rows],total=count,page=page,page_size=size)
 
-    @app.get('/api/certificates/<int:cert_id>')
+    @app.get('/api/certificates/<dbid:cert_id>')
     @actor_required
     def detail(cert_id):
-        result = serialize(certificate(cert_id))
-        result['audit'] = [dict(r) for r in db().execute('''SELECT action,occurred_at,a.email AS actor
-            FROM audit_events e JOIN admins a ON a.id=e.actor_id
-            WHERE e.tenant_id=? AND e.certificate_id=? ORDER BY e.id''',(g.actor['tenant_id'],cert_id))]
+        connection = db()
+        connection.execute('BEGIN')
+        try:
+            result = certificate_with_audit(cert_id)
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
         return jsonify(result)
 
-    @app.post('/api/courses/<int:course_id>/issue')
+    @app.post('/api/courses/<dbid:course_id>/issue')
     @actor_required
     def issue(course_id):
         key = request.headers.get('Idempotency-Key','').strip()
         if not key or len(key) > 128:
             raise APIError('Idempotency-Key is required (1..128 characters).')
         payload = request.get_json()
-        if not isinstance(payload,dict):
-            raise APIError('A JSON object is required.')
         # Include the entire payload in the fingerprint before checking unsupported fields.
         # Reusing a stored key with any changed payload is always a conflict.
         fingerprint = hashlib.sha256(json.dumps({'course_id':course_id,'payload':payload},sort_keys=True,separators=(',',':')).encode()).hexdigest()
@@ -171,6 +193,8 @@ def create_app(database, test_config=None):
                 result = json.loads(prior['result_json'])
                 connection.commit()
                 return jsonify(result)
+            if not isinstance(payload,dict):
+                raise APIError('A JSON object is required.')
             if payload:
                 raise APIError('Bulk issue accepts an empty JSON object; the course is in the URL.')
             course = connection.execute('SELECT id FROM courses WHERE tenant_id=? AND id=?',(g.actor['tenant_id'],course_id)).fetchone()
@@ -223,7 +247,7 @@ def create_app(database, test_config=None):
             connection.rollback()
             raise
 
-    @app.post('/api/certificates/<int:cert_id>/revoke')
+    @app.post('/api/certificates/<dbid:cert_id>/revoke')
     @actor_required
     def revoke(cert_id):
         connection = db()
@@ -234,7 +258,7 @@ def create_app(database, test_config=None):
             updated = connection.execute("UPDATE certificates SET status='REVOKED',revoked_at=? WHERE tenant_id=? AND id=? AND status='ACTIVE'",(timestamp,g.actor['tenant_id'],cert_id)).rowcount
             if updated:
                 connection.execute("INSERT INTO audit_events (tenant_id,actor_id,certificate_id,action,occurred_at) VALUES (?,?,?,'revoked',?)",(g.actor['tenant_id'],g.actor['id'],cert_id,timestamp))
-            result = serialize(certificate(cert_id))
+            result = certificate_with_audit(cert_id)
             connection.commit()
             return jsonify(result)
         except Exception:

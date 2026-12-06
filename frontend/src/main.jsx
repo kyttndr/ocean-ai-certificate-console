@@ -159,7 +159,12 @@ function Detail({actor,id,close,changed}){
   },[actor,id,refresh]);
   async function revoke(){
     if(lock.current)return;lock.current=true;setBusy(true);setError('');
-    try{await api(actor,`/api/certificates/${id}/revoke`,{method:'POST'});setConfirm(false);setRefresh(x=>x+1);changed();}
+    try{
+      const result=await api(actor,`/api/certificates/${id}/revoke`,{method:'POST'});
+      // Use the committed status and audit returned by the mutation itself.
+      // A separate refresh failure must never leave a successful revocation looking ACTIVE.
+      setData(result);setConfirm(false);changed();
+    }
     catch(e){setError(e.message);}finally{lock.current=false;setBusy(false);}
   }
   return <dialog ref={dialog} onCancel={close} aria-labelledby="detail-title"><div className="dialog-header"><span className="eyebrow">CERTIFICATE DETAIL</span><button aria-label="Close detail" onClick={close}>×</button></div>

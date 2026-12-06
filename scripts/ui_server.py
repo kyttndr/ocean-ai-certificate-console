@@ -1,5 +1,6 @@
 """Isolated browser-test server. Never modifies the default demo database."""
 from pathlib import Path
+import argparse
 import sys
 import tempfile
 
@@ -9,6 +10,10 @@ from backend.app import create_app
 from backend.db import connect
 from waitress import serve
 
+parser=argparse.ArgumentParser()
+parser.add_argument('--port',type=int,default=8011)
+args=parser.parse_args()
+(ROOT/'tmp').mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(prefix='browser-',dir=ROOT/'tmp') as directory:
     path=Path(directory)/'ui.sqlite'
     app=create_app(path)
@@ -21,4 +26,4 @@ with tempfile.TemporaryDirectory(prefix='browser-',dir=ROOT/'tmp') as directory:
                    (identifier,identifier,f'UI-{identifier}','2026-01-10T13:30:00Z','2026-01-11'))
         db.execute("INSERT INTO audit_events (tenant_id,actor_id,certificate_id,action,occurred_at) VALUES (1,1,?,'issued',?)",(identifier,'2026-01-10T13:30:00Z'))
     db.commit();db.close()
-    serve(app,host='127.0.0.1',port=8011,threads=8)
+    serve(app,host='127.0.0.1',port=args.port,threads=8)

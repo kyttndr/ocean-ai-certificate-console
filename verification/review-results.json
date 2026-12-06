@@ -1,0 +1,67 @@
+{
+  "started_at": "2026-12-06T20:37:07.520566+00:00",
+  "checks": [
+    {
+      "scenario": "oversized_ids",
+      "status": "PASS",
+      "details": {
+        "oversized_ids": "404 with no side effects"
+      },
+      "seconds": 0.035
+    },
+    {
+      "scenario": "changed_json_type",
+      "status": "PASS",
+      "details": {
+        "changed_json_types": "409; stored operation unchanged"
+      },
+      "seconds": 0.082
+    },
+    {
+      "scenario": "detail_snapshot",
+      "status": "PASS",
+      "details": {
+        "overlapping_read": "consistent original snapshot",
+        "subsequent_read": "revoked with audit"
+      },
+      "seconds": 0.029
+    },
+    {
+      "scenario": "partial_failure",
+      "status": "PASS",
+      "details": {
+        "successful_neighbors_preserved": true,
+        "failed_learner_recoverable_under_new_key": true
+      },
+      "seconds": 0.034
+    },
+    {
+      "scenario": "whole_operation_rollback",
+      "status": "PASS",
+      "details": {
+        "whole_transaction_rolled_back": true,
+        "same_key_retry_succeeds": true
+      },
+      "seconds": 0.062
+    },
+    {
+      "scenario": "revoked_and_empty",
+      "status": "PASS",
+      "details": {
+        "revoked_not_reissued": true,
+        "empty_operation_replayed": true,
+        "empty_csv_header": true
+      },
+      "seconds": 0.078
+    },
+    {
+      "scenario": "dst_transitions",
+      "status": "PASS",
+      "details": {
+        "sydney_fold_and_gap": "four exact UTC conversion boundaries verified"
+      },
+      "seconds": 0.001
+    }
+  ],
+  "finished_at": "2026-12-06T20:37:08.035079+00:00"
+}

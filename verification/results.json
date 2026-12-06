@@ -1,12 +1,12 @@
 {
-  "started_at": "2026-12-06T20:24:28.602811+00:00",
+  "started_at": "2026-12-06T20:37:46.839166+00:00",
   "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
   "platform": "Windows-11-10.0.26300-SP0",
   "checks": [
     {
       "scenario": "A1",
       "status": "PASS",
-      "seconds": 0.144,
+      "seconds": 0.16,
       "details": {
         "unauthorized_side_effects": 0,
         "directions_tested": 2
@@ -15,7 +15,7 @@
     {
       "scenario": "A2",
       "status": "PASS",
-      "seconds": 0.282,
+      "seconds": 0.391,
       "details": {
         "concurrent_same_key_callers": 8,
         "same_response": true,
@@ -25,7 +25,7 @@
     {
       "scenario": "A3",
       "status": "PASS",
-      "seconds": 0.111,
+      "seconds": 0.137,
       "details": {
         "conflicting_race_statuses": [
           200,
@@ -37,7 +37,7 @@
     {
       "scenario": "A4",
       "status": "PASS",
-      "seconds": 0.039,
+      "seconds": 0.067,
       "details": {
         "outcomes": {
           "failed": 0,
@@ -49,7 +49,7 @@
     {
       "scenario": "A5",
       "status": "PASS",
-      "seconds": 0.103,
+      "seconds": 0.105,
       "details": {
         "sydney_summer": "2026-01-11 00:30",
         "perth": "2026-01-10 21:30",
@@ -60,7 +60,7 @@
     {
       "scenario": "A7",
       "status": "PASS",
-      "seconds": 0.131,
+      "seconds": 0.139,
       "details": {
         "revocation_events": 1,
         "repeat_callers": 8
@@ -69,7 +69,7 @@
     {
       "scenario": "failure",
       "status": "PASS",
-      "seconds": 0.05,
+      "seconds": 0.063,
       "details": {
         "orphan_certificates": 0,
         "orphan_audits": 0,
@@ -79,7 +79,7 @@
     {
       "scenario": "restart",
       "status": "PASS",
-      "seconds": 0.086,
+      "seconds": 0.089,
       "details": {
         "persisted_operation_and_revocation": true
       }
@@ -87,7 +87,7 @@
     {
       "scenario": "validation",
       "status": "PASS",
-      "seconds": 0.097,
+      "seconds": 0.068,
       "details": {
         "invalid_requests_rejected": true,
         "cross_tenant_fk_enforced": true
@@ -96,7 +96,7 @@
     {
       "scenario": "A6",
       "status": "PASS",
-      "seconds": 7.015,
+      "seconds": 7.077,
       "details": {
         "filtered_exports": [
           {
@@ -104,8 +104,8 @@
             "direction": "asc",
             "iteration": 1,
             "rows": 66666,
-            "seconds": 0.353,
-            "concurrent_list_seconds": 0.077,
+            "seconds": 0.37,
+            "concurrent_list_seconds": 0.078,
             "export_active_at_list_request": true,
             "sha256": "8622fdd1a14cbe33a257aeed4c8052848f1dd8d106aeafc1bb87b0bf653ba8e0"
           },
@@ -114,8 +114,8 @@
             "direction": "asc",
             "iteration": 2,
             "rows": 66666,
-            "seconds": 0.34,
-            "concurrent_list_seconds": 0.069,
+            "seconds": 0.344,
+            "concurrent_list_seconds": 0.074,
             "export_active_at_list_request": true,
             "sha256": "8622fdd1a14cbe33a257aeed4c8052848f1dd8d106aeafc1bb87b0bf653ba8e0"
           },
@@ -124,8 +124,8 @@
             "direction": "desc",
             "iteration": 1,
             "rows": 66666,
-            "seconds": 0.566,
-            "concurrent_list_seconds": 0.049,
+            "seconds": 0.568,
+            "concurrent_list_seconds": 0.072,
             "export_active_at_list_request": true,
             "sha256": "0b74d93b059ed6f392fb5f321817e68ddeb0775ffbd3be22c8204d6172e10054"
           },
@@ -134,8 +134,8 @@
             "direction": "desc",
             "iteration": 2,
             "rows": 66666,
-            "seconds": 0.53,
-            "concurrent_list_seconds": 0.048,
+            "seconds": 0.559,
+            "concurrent_list_seconds": 0.056,
             "export_active_at_list_request": true,
             "sha256": "0b74d93b059ed6f392fb5f321817e68ddeb0775ffbd3be22c8204d6172e10054"
           },
@@ -144,8 +144,8 @@
             "direction": "asc",
             "iteration": 1,
             "rows": 66666,
-            "seconds": 0.321,
-            "concurrent_list_seconds": 0.077,
+            "seconds": 0.333,
+            "concurrent_list_seconds": 0.076,
             "export_active_at_list_request": true,
             "sha256": "a5b451c3aba011b13a308e0f70469fbf0eee3609f08f759499d05818ef01474c"
           },
@@ -154,16 +154,16 @@
             "direction": "asc",
             "iteration": 2,
             "rows": 66666,
-            "seconds": 0.304,
-            "concurrent_list_seconds": 0.067,
+            "seconds": 0.337,
+            "concurrent_list_seconds": 0.08,
             "export_active_at_list_request": true,
             "sha256": "a5b451c3aba011b13a308e0f70469fbf0eee3609f08f759499d05818ef01474c"
           }
         ],
         "unfiltered_rows": 100000,
-        "unfiltered_seconds": 0.633
+        "unfiltered_seconds": 0.663
       }
     }
   ],
-  "finished_at": "2026-12-06T20:24:36.705113+00:00"
+  "finished_at": "2026-12-06T20:37:55.179110+00:00"
 }
