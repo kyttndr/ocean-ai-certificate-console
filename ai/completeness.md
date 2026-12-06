@@ -9,7 +9,7 @@
 - Submission packaging: Python's ZIP/hash libraries and Git archive/bundle/clone verification. Generated packages contain committed source and full branch history; package manifests disclose the live evidence boundary and unfinished candidate work.
 - The PDF skill used during initial assessment reading is preserved verbatim in `ai/instructions/pdf-SKILL.md`. Repository instructions are `AGENTS.md`. Other instruction context recorded by Codex remains in its native export.
 
-No additional interactive AI session, sub-agent, inline autocomplete or other human assistance was used by this implementation agent. This describes the visible work in this chat; the candidate must disclose any other tools or sessions they used independently.
+No additional interactive AI session, sub-agent, inline autocomplete or other human assistance was used by this implementation agent. The candidate has explicitly confirmed that no other AI tools or sessions were used for this assessment.
 
 ## Original export
 
@@ -41,8 +41,8 @@ This captures the final reply and housekeeping, fills the ending timestamp from 
 
 ## Section 6 and assessment timing
 
-The candidate stated that they completed all three Section 6 answers independently and supplied their answer file. At their explicit request, the agent copied that file into `written-answers.md` byte-for-byte in commit `b46f1d6`. No answer content was reviewed, drafted, outlined, translated or polished by the agent. Independence is the candidate's declaration, not an independently verified claim. The candidate still needs to disclose any other AI tools or sessions used elsewhere in the assessment.
+The candidate stated that they completed all three Section 6 answers independently and supplied their answer file. At their explicit request, the agent copied that file into `written-answers.md` byte-for-byte in commit `b46f1d6`. No answer content was reviewed, drafted, outlined, translated or polished by the agent. Independence is the candidate's declaration, not an independently verified claim. The candidate has also explicitly confirmed that no other AI tools or sessions were used for this assessment.
 
 The assessment's one-hour limit includes planning, documentation and packaging. The session records planning beginning at 2026-12-06 20:07 UTC and implementation following the user's subsequent request. Those records are retained; no separate clock reset or fabricated completion-time claim is made.
 
-No repository publishing or submission email has been performed.
+The candidate explicitly authorized creation of the private GitHub repository https://github.com/kyttndr/ocean-ai-certificate-console and pushing the complete Git history. No submission email has been sent.

@@ -9,7 +9,7 @@ The product and review work are implemented and verified. The current package is
 3. **Refresh this chat's native evidence after the chat ends.** Run the command below, then inspect any newly included material for credentials or private third-party information. If redaction is needed, use narrow `[REDACTED: reason]` replacements without changing substance. The current snapshot's exact boundary is in `ai/capture.json`.
 4. **Commit the final candidate work and evidence.** Preserve existing history; do not squash it away. Review `git status`, ensure the intended files are committed, and obtain the final SHA using `git rev-parse HEAD`.
 5. **Rebuild the package from that clean final commit.** Run `python scripts/package_submission.py`. It creates a new SHA-specific package and verifies the ZIP, hashes, required files and independent Git-bundle restoration. Use the new package, not an older snapshot containing the empty Section 6 file.
-6. **Publish the repository and verify reviewer access.** The assessment asks for a repository URL with full Git history and the final commit SHA. Push the submission branch to your chosen repository and confirm the reviewer can open that exact commit. This workspace has not published or sent anything on your behalf. The ZIP/bundle supplements the required repository URL.
+6. **Publish the repository and verify reviewer access.** The assessment asks for a repository URL with full Git history and the final commit SHA. Push the submission branch to your chosen repository and confirm the reviewer can open that exact commit. The private repository is https://github.com/kyttndr/ocean-ai-certificate-console. Publishing is authorized; no email has been sent. Reviewer access still needs to be arranged. The ZIP/bundle supplements the required repository URL.
 7. **Send the submission to `michael.wang@teohcapital.com`.** Include the repository URL, full final commit SHA, startup command, and any honest remaining limitations. Attach/link the verified ZIP only if useful. Retain the original logs and package checks.
 
 ## Post-chat evidence refresh
@@ -56,7 +56,7 @@ See `verification/final-review.md` and the machine-readable reports for exact ev
 ## Final checks before sending
 
 - [x] Candidate-supplied Section 6 file is present and matches the original attachment byte-for-byte; independent authorship is reported by the candidate.
-- [ ] The completeness declaration is accurate and includes every AI session/tool actually used.
+- [x] The candidate confirmed no other AI tools or sessions were used; the declaration records that confirmation.
 - [ ] The final evidence includes the last AI reply and any later interactions; necessary narrow redactions are complete.
 - [x] README and completeness statements now reflect the supplied answers; recheck if further changes are made.
 - [ ] The actual timeline is retained honestly. The assessment's one-hour limit includes planning, documentation and packaging; do not fabricate timestamps or claim compliance without checking the recorded timeline.
