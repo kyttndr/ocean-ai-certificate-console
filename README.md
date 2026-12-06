@@ -173,7 +173,7 @@ See `ai/completeness.md` and `ai/decision-log.md`. Original session JSONL includ
 
 The session is still live while its snapshot is written. `ai/capture.json` records the exact final captured record. After this chat ends, rerun the export script with the original JSONL path described in `ai/completeness.md`, then commit the refreshed snapshot/index. This captures the final reply and final housekeeping without pretending they were present in an earlier snapshot.
 
-The candidate has supplied Section 6 and stated that it was completed independently. Remaining candidate work: review necessary redactions, refresh final evidence after the chat ends, grant reviewer access, and send the repository URL/final commit SHA. The candidate confirmed that no other AI tools or sessions were used. The private submission repository is https://github.com/kyttndr/ocean-ai-certificate-console. No submission email has been sent.
+The candidate has supplied Section 6 and stated that it was completed independently. Remaining candidate work: review necessary redactions, refresh final evidence after the chat ends, grant reviewer access, and send the repository URL/final commit SHA. Full Git history has been pushed to the private repository. The candidate confirmed that no other AI tools or sessions were used. The private submission repository is https://github.com/kyttndr/ocean-ai-certificate-console. No submission email has been sent.
 
 ## Known limitations / unfinished work
 

@@ -1,8 +1,8 @@
 {
-  "captured_at": "2026-12-06T20:56:42.039170+00:00",
-  "last_record_at": "2026-12-06T20:56:41.339Z",
-  "records": 593,
-  "bytes": 3391594,
+  "captured_at": "2026-12-06T20:57:45.548255+00:00",
+  "last_record_at": "2026-12-06T20:57:44.844Z",
+  "records": 625,
+  "bytes": 3516561,
   "session_id": "01a24cf7-f6e1-7471-beff-51f5072383a9",
   "final_export_requested": false,
   "limitation": "Live snapshot. The export tool result, subsequent final commit and final chat reply are necessarily after this snapshot. Rerun with --final after the chat ends for a complete final export."
